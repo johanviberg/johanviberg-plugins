@@ -3,7 +3,7 @@
 
 The project (an invoicing app), the files, the findings, and the token
 counts are invented to show the flow; they are not a recording or a benchmark.
-Render it with: agg --theme monokai --font-size 16 --idle-time-limit 3 demo.cast demo.gif
+Render it with: agg --theme asciinema --font-size 16 --idle-time-limit 3 demo.cast demo.gif
 """
 import json, pathlib
 
