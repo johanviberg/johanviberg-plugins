@@ -1,0 +1,14 @@
+{
+  "name": "subcontract",
+  "description": "subcontract: keep the main model for planning, and give test runs, searches, routine code, and review to subagents on cheaper models.",
+  "owner": {
+    "name": "Johan Viberg"
+  },
+  "plugins": [
+    {
+      "name": "subcontract",
+      "source": "./",
+      "description": "Keep your main model for planning and judgment, and subcontract test runs, searches, routine code, and review to subagents on cheaper models."
+    }
+  ]
+}

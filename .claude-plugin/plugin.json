@@ -1,0 +1,18 @@
+{
+  "name": "subcontract",
+  "version": "0.1.0",
+  "description": "Keep your main model for planning and judgment, and subcontract test runs, searches, routine code, and review to subagents on cheaper models.",
+  "author": { "name": "Johan Viberg" },
+  "homepage": "https://github.com/johanviberg/subcontract",
+  "repository": "https://github.com/johanviberg/subcontract",
+  "license": "MIT",
+  "keywords": ["subagents", "models", "delegation", "cost", "review", "testing"],
+  "userConfig": {
+    "codex_review": {
+      "type": "boolean",
+      "title": "Use Codex in adversarial review",
+      "description": "Let subcontract:adversarial-reviewer send the diff to the Codex CLI (OpenAI) for a second, independent review. Needs the codex command installed. Off by default because it sends your code to a third party; a project can still turn it off in its Agent routing section.",
+      "default": false
+    }
+  }
+}
