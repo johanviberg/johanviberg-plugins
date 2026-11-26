@@ -39,7 +39,7 @@ For example, a small invoicing app might get:
 - Codex review: off. Client code must not leave the company.
 ```
 
-Only list as high-risk what really is; if everything is high-risk, the cheaper agents do nothing. Ask the user about Codex review rather than guessing: it sends the diff to OpenAI, and it only runs if they also turned it on with `/plugin configure subcontract@subcontract`.
+Only list as high-risk what really is; if everything is high-risk, the cheaper agents do nothing. Ask the user about Codex review rather than guessing: it sends the diff to OpenAI, and it only runs if they also turned it on with `/plugin configure subcontract@johanviberg-plugins`.
 
 ## 3. Ask, then write
 

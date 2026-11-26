@@ -2,11 +2,20 @@
   "name": "subcontract",
   "version": "0.1.0",
   "description": "Keep your main model for planning and judgment, and subcontract test runs, searches, routine code, and review to subagents on cheaper models.",
-  "author": { "name": "Johan Viberg" },
-  "homepage": "https://github.com/johanviberg/subcontract",
-  "repository": "https://github.com/johanviberg/subcontract",
+  "author": {
+    "name": "Johan Viberg"
+  },
+  "homepage": "https://github.com/johanviberg/johanviberg-plugins/tree/main/plugins/subcontract",
+  "repository": "https://github.com/johanviberg/johanviberg-plugins",
   "license": "MIT",
-  "keywords": ["subagents", "models", "delegation", "cost", "review", "testing"],
+  "keywords": [
+    "subagents",
+    "models",
+    "delegation",
+    "cost",
+    "review",
+    "testing"
+  ],
   "userConfig": {
     "codex_review": {
       "type": "boolean",

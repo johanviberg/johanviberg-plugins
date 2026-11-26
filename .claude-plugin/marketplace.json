@@ -1,13 +1,13 @@
 {
-  "name": "subcontract",
-  "description": "subcontract: keep the main model for planning, and give test runs, searches, routine code, and review to subagents on cheaper models.",
+  "name": "johanviberg-plugins",
+  "description": "Johan Viberg's plugins for agentic development with Claude Code.",
   "owner": {
     "name": "Johan Viberg"
   },
   "plugins": [
     {
       "name": "subcontract",
-      "source": "./",
+      "source": "./plugins/subcontract",
       "description": "Keep your main model for planning and judgment, and subcontract test runs, searches, routine code, and review to subagents on cheaper models."
     }
   ]
