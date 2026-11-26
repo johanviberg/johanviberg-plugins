@@ -2,6 +2,8 @@
 
 Plugins for agentic development with Claude Code: agents, skills, and the tooling around them.
 
+[![subcontract in a synthetic session](docs/subcontract/demo.gif)](plugins/subcontract)
+
 ## Plugins
 
 | Plugin | What it does |
@@ -32,7 +34,9 @@ plugins/<name>/                   one plugin each, with its own
   .claude-plugin/plugin.json      name, version, and options
   agents/  skills/  ...
   README.md
+docs/<name>/                      images and recordings, kept out of the plugin so installs stay small
 scripts/check-leaks.sh            refuses home paths, emails, and private patterns
+scripts/make-subcontract-demo.py  writes subcontract's demo.cast; render it with agg
 ```
 
 ## Adding a plugin

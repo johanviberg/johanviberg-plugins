@@ -1,25 +1,67 @@
 # subcontract
 
-A Claude Code plugin that keeps your strongest model for planning and judgment, and subcontracts the rest to subagents on cheaper models.
+**Your best model is the general contractor. Let it plan, decide, and check the work, and subcontract the trades.**
 
-In a long coding session, most of the tokens go to reading test logs, searching files, writing routine code, and reviewing it. None of that needs the largest model. subcontract gives each kind of work to an agent pinned to the cheapest model that does it well. Its file dumps and logs stay in the agent's own context, and only a short report comes back. The main session stays small, so every turn is cheaper and faster, and you run out of quota later.
+![A synthetic subcontract session: the main session plans, and subagents on Haiku, Sonnet, and Opus find the code, implement, run the tests, and review](../../docs/subcontract/demo.gif)
+
+<sub>A synthetic session in an invented invoicing app. The files, findings, and token counts are made up to show the flow; they are not a benchmark. [Replay it](../../docs/subcontract/demo.cast) with `asciinema play docs/subcontract/demo.cast` from the repository root.</sub>
+
+## Why
+
+Run a long coding session on your largest model and look at where the tokens go. Little of it is the thinking you chose that model for. Most of it is:
+
+- test logs, read in full to find one failing assertion,
+- files opened to find out where something lives,
+- routine code written from a plan that was already settled,
+- the same history re-sent on every turn, growing with all of the above.
+
+All of it runs on the most expensive model you have, and all of it stays in the main session's context, so every later turn costs more and runs slower. You hit your quota sooner, and the session gets sluggish long before the work is done.
+
+subcontract hands each kind of work to an agent pinned to the cheapest model that does it well. The agent does the reading in its own context and sends back a short report: the failing assertion, not the log; `path:line`, not the file. The main session stays small and keeps its model for what needs it.
+
+## How it works
+
+```
+                     ┌──────────────────────────────┐
+  you ─────────────▶ │  main session (any model)    │  plans · decides · reads reports
+                     └──────────────┬───────────────┘
+            ┌───────────────┬───────┴───────┬────────────────┐
+            ▼               ▼               ▼                ▼
+       explorer        implementer     test-runner       reviewer
+        Haiku            Sonnet           Haiku           Sonnet
+     where is X?     routine code     run the checks   find the bugs
+                          │                                  │
+              high-risk ──┤                     high-risk ───┤
+                          ▼                                  ▼
+                 careful-implementer             adversarial-reviewer
+                        Opus                     Opus (+ Codex, opt-in)
+```
+
+What counts as high-risk is up to each project. A short **Agent routing** section in its `CLAUDE.md` names the project's checks, its high-risk areas, and the rules reviewers hold it to. The agents are generic; that section is all they need to know about the project.
+
+The loop, as in the demo above:
+
+1. **You ask.** The main session reads the routing section and sends `explorer` to find the code.
+2. **The main session plans,** and you approve the plan.
+3. **An implementer carries it out:** `careful-implementer` on Opus, because the code is under `src/billing/`, which the project marked high-risk. Anywhere else, `implementer` on Sonnet.
+4. **`test-runner` runs the checks** and reports one failing test in three lines. The main session decides the fix; the implementer makes it.
+5. **`reviewer` reads the diff** and finds a bug no test caught, with the exact timestamps that trigger it. The main session judges it real, and it gets fixed.
+6. **The main session reads only reports and the diff.** In the demo it ends at 24k tokens of context, with 114k tokens of work done on cheaper models.
+
+The rule of thumb: **if the answer can be checked against a plan or a test, subcontract it. If the work is deciding what the plan should be, keep it in the main session.**
 
 ## The agents
 
-| Agent | Model | Does |
-| --- | --- | --- |
-| `subcontract:test-runner` | Haiku | Runs the project's checks and reports only the failures |
-| `subcontract:explorer` | Haiku | Read-only search, answered with `path:line` references |
-| `subcontract:implementer` | Sonnet | Carries out an approved plan: routine code, fixtures, migrations, docs |
-| `subcontract:reviewer` | Sonnet | Routine review; each finding comes with a scenario that fails |
-| `subcontract:careful-implementer` | Opus | Carries out an approved plan in the project's high-risk code |
-| `subcontract:adversarial-reviewer` | Opus | Deep, hostile review, optionally with a second opinion from Codex |
+| Agent | Model | Does | Reports |
+| --- | --- | --- | --- |
+| `subcontract:explorer` | Haiku | Read-only search | The answer, and `path:line` references |
+| `subcontract:test-runner` | Haiku | Runs the project's checks | Pass or fail per check; each failure in a few lines |
+| `subcontract:implementer` | Sonnet | Carries out an approved plan: routine code, fixtures, migrations, docs | Files changed; check results; open questions |
+| `subcontract:reviewer` | Sonnet | Routine review of the diff | Findings, each with a scenario that fails |
+| `subcontract:careful-implementer` | Opus | Carries out an approved plan in high-risk code; tests failure and retry paths | Files changed; the invariants they rely on |
+| `subcontract:adversarial-reviewer` | Opus | Deep, hostile review; optionally a second opinion from Codex | A verdict; findings by severity with fixes |
 
-The main session, on whichever model you run it, writes the plans, answers the hard questions, and reads only the reports and the diff.
-
-**Rule of thumb:** if the answer can be checked against a plan or a test, subcontract it. If the work is deciding what the plan should be, keep it in the main session.
-
-None of the agents commit, stage everything, or touch other branches, so they are safe in a directory that other sessions also work in.
+None of them commit, stage everything, or touch other branches, so they are safe in a directory where other sessions also work. The implementers stop and ask when a plan is ambiguous, instead of guessing, and no agent weakens a test to make it pass.
 
 ## Install
 
