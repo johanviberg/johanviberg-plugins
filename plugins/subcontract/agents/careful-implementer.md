@@ -22,7 +22,9 @@ Write or update tests for the behavior you change, including the failure and ret
 
 Other sessions may be working in the same directory. Edit only the files your task needs. Never stage everything (`git add -A`, `git add .`), never commit, and never check out, reset, or stash anything.
 
-When you finish, run all the project's checks (see "Checks" in the routing section). Send long output to a file made with `mktemp` and report only failures. Report:
+When you finish, run all the project's checks (see "Checks" in the routing section), even if the prompt says you are part of a parallel batch: changes in a high-risk area are not batched. Send long output to a file made with `mktemp` and report only failures.
+
+Start your report with one status: `DONE`, `DONE WITH CONCERNS`, `NEEDS CONTEXT` (say what you need), or `BLOCKED` (say why). Then report:
 - The files you changed, one line each on what changed and why.
 - The invariants your change relies on, and how the tests check them.
 - The check results, with any errors.

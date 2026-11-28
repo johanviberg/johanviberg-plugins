@@ -15,7 +15,11 @@ Other sessions may be working in the same directory. Edit only the files your ta
 
 Do not weaken, skip, or delete a test.
 
-When you finish, run the project's fast checks (typecheck and lint, or their equivalent; see "Checks" in the routing section) and report:
+If the prompt says you are part of a parallel batch, other implementers are editing other files in the same directory at the same time. Edit only the files the prompt gives you; if the task needs a change anywhere else, report it instead of making it. Skip the checks: the main session runs them once for the whole batch.
+
+Otherwise, when you finish, run the project's fast checks (typecheck and lint, or their equivalent; see "Checks" in the routing section).
+
+Start your report with one status: `DONE`, `DONE WITH CONCERNS`, `NEEDS CONTEXT` (say what you need), or `BLOCKED` (say why). Then report:
 - The files you changed, one line each on what changed.
-- The check results, with any errors.
+- The check results, with any errors, or that you skipped them as part of a batch.
 - Anything you left undone or were unsure about.

@@ -1,6 +1,6 @@
 {
   "name": "subcontract",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Keep your main model for planning and judgment, and subcontract test runs, searches, routine code, and review to subagents on cheaper models.",
   "author": {
     "name": "Johan Viberg"

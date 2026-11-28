@@ -101,6 +101,7 @@ The `subcontract:setup` skill reads the project, drafts the section, asks you wh
 - High-risk areas (subcontract:careful-implementer): `src/billing/` (amounts and rounding), `src/auth/` (sessions and roles), `db/migrations/`.
 - Rules reviewers check: "Rules" in this file.
 - Codex review: off. Client code must not leave the company.
+- Parallel implementers: off.
 
 Keep the main session for planning and judgment, and hand the rest to the subcontract agents: ...
 ```
@@ -109,11 +110,26 @@ Keep the main session for planning and judgment, and hand the rest to the subcon
 
 Restart any running session after setup: `CLAUDE.md` and plugin agents are read when a session starts.
 
+A project set up with subcontract 0.1.0 keeps its old routing section, which lacks the lines on parallel work. Ask for the setup again to redraft it.
+
+## Parallel work
+
+Agent calls sent in one message run at the same time. The routing section tells the main session to use this where it costs nothing extra: work that would run anyway, read-only, and independent.
+
+- Several `explorer` questions that do not depend on each other go out together.
+- Once an implementation is done, `test-runner` and `reviewer` run together.
+
+Parallel implementers are off unless a project turns them on with `Parallel implementers: up to 2` (3 at most) in its routing section. When they are on, and an approved plan splits into pieces that share no files and touch no high-risk area, the main session sends an implementer for each piece at once. Each one edits only its own files and skips the checks, and `test-runner` runs them once for the whole batch. Changes in a high-risk area always go to `careful-implementer` one at a time.
+
+They are off by default because they rarely pay. They share one working tree, each one reads the project afresh, and the main session has to check that the pieces fit. Implementing a settled plan is seldom the slow part of a session. Turn them on for a project whose plans often split cleanly, such as one package or service each.
+
+Two habits save more than parallelism does, and the routing section asks for both: small edits of the same kind go to one implementer as a batch, and fixes go back to the implementer that made the change instead of to a new one that has to read everything again.
+
 ## Tips
 
 - Run `/clear` between tasks. A long session re-sends its whole history on every turn.
 - Keep full test output out of the main session; that is what `test-runner` is for.
-- Run independent pieces of work in parallel, each implementer in its own worktree.
+- Do not give implementers their own worktree (`isolation: worktree`) for work on a feature branch. A subagent's worktree branches from the default branch, not from your branch or your uncommitted changes, and the implementers never commit, so their work does not come back on its own.
 - Plugin agents are named `subcontract:<agent>`, so a copy in a project's `.claude/agents/` shows up as a second agent next to them rather than replacing them. Remove local copies once you use the plugin, so sessions do not have to pick between the two.
 
 ## License
